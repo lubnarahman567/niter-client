@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #00ed64;
+  --color-brand-green-dark: #00c853;
+  --color-brand-teal-deep: #001e2b;
+
+  --color-canvas-white: #ffffff;
+  --color-surface: #f9fbfa;
+
+  --color-hairline: #e8edeb;
+  --color-hairline-strong: #c1c7c6;
+
+  --color-ink: #001e2b;
+  --color-ink-steel: #5c6c75;
+}
+
+:root {
+  --foreground-rgb: 0, 30, 43;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 248, 250, 251;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  font-family: 'Inter', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-green text-brand-teal-deep font-semibold py-2 px-6 rounded-full
+           transition-all duration-300 hover:bg-brand-green-dark active:scale-95
+           disabled:bg-hairline disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border border-hairline-strong text-ink font-semibold py-2 px-6 rounded-full
+           transition-all duration-300 hover:bg-surface active:scale-95;
+  }
+
+  .btn-on-dark {
+    @apply bg-brand-green text-brand-teal-deep font-semibold py-2 px-6 rounded-full
+           transition-all duration-300 hover:bg-brand-green-dark active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 rounded-md border border-hairline-strong
+           focus:outline-none focus:ring-2 focus:ring-brand-green bg-canvas-white
+           text-ink placeholder:text-ink-steel transition-all;
+  }
+
+  .card-mongodb {
+    @apply bg-canvas-white border border-hairline rounded-lg p-6
+           shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .hero-band {
+    @apply bg-brand-teal-deep text-canvas-white py-20 px-6 rounded-3xl
+           relative overflow-hidden;
+  }
+}
